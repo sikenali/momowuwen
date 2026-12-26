@@ -1,0 +1,131 @@
+name: Scheduled Publish
+
+# 草稿定时发布：每 15 分钟检查一次，把 publishAt 已到期的草稿（draft:true）翻转为
+# draft:false，重新构建并推送到部署仓库 sikenali/sikenali.github.io。
+#
+# 每日 7 2 * * *（UTC，北京 10:07）：无论有无到期草稿都重建一次，让下载页自动同步
+# GitHub 最新 Release 版本（prebuild 里 fetch-releases.py 会重抓版本）。
+# 分钟取 7（非 15 的倍数），避免与 */15 的草稿检查同一分钟触发导致重复运行。
+#
+# 需要配置一个 PAT secret：仓库 Settings → Secrets and variables → Actions → New repository secret
+#   名称：DEPLOY_TOKEN
+#   值  ：对 sikenali/momowuwen 和 sikenali/sikenali.github.io 都有 contents:write 权限的
+#          fine-grained PAT（或 classic PAT with repo scope）。
+#
+# 手动触发：Actions 页 → Scheduled Publish → Run workflow。
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+    # 每日 02:07（UTC）：无到期草稿也重建一次，自动同步下载页的 GitHub Release 版本
+    - cron: '7 2 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# 同一时刻最多一个运行：草稿发布与每日 Release 刷新即使意外重叠也排队，
+# 避免两个运行同时构建并向同一个部署仓库 sikenali.github.io push 造成竞态。
+concurrency:
+  group: scheduled-publish
+  cancel-in-progress: false
+
+jobs:
+  publish-due-drafts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Check due drafts and config
+        id: due
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if python3 scripts/scheduled-publish.py; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+            if [ -z "$DEPLOY_TOKEN" ]; then
+              echo "::error::发现到期草稿，但未配置 DEPLOY_TOKEN secret。请先在 Settings→Secrets→Actions 添加（对 sikenali/momowuwen 与 sikenali/sikenali.github.io 有 contents:write 的 PAT）。"
+              exit 1
+            fi
+          else
+            echo "due=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # 每日 cron（7 2 * * *）：无论有无到期草稿都重建，同步下载页的 GitHub Release 版本。
+      # workflow_dispatch 不强制刷新（保持"仅发布到期草稿"的原有语义）。
+      - name: Check release refresh
+        id: refresh
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "7 2 * * *" ]; then
+            echo "refresh=true" >> "$GITHUB_OUTPUT"
+            echo "msg=publish: 同步 GitHub Release 版本（每日刷新）" >> "$GITHUB_OUTPUT"
+            if [ -z "$DEPLOY_TOKEN" ]; then
+              echo "::error::触发每日 Release 刷新，但未配置 DEPLOY_TOKEN secret。请先在 Settings→Secrets→Actions 添加（对 sikenali/momowuwen 与 sikenali/sikenali.github.io 有 contents:write 的 PAT）。"
+              exit 1
+            fi
+          else
+            echo "refresh=false" >> "$GITHUB_OUTPUT"
+            echo "msg=publish: 定时发布到期草稿" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node
+        if: steps.due.outputs.due == 'true' || steps.refresh.outputs.refresh == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.due.outputs.due == 'true' || steps.refresh.outputs.refresh == 'true'
+        run: npm ci
+
+      - name: Install font build deps
+        if: steps.due.outputs.due == 'true' || steps.refresh.outputs.refresh == 'true'
+        run: pip install fonttools brotli
+
+      - name: Flip due drafts to published
+        if: steps.due.outputs.due == 'true'
+        run: python3 scripts/scheduled-publish.py --apply
+
+      - name: Commit source change
+        if: steps.due.outputs.due == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "publish: 定时发布到期草稿"
+            git push
+          fi
+
+      - name: Build
+        if: steps.due.outputs.due == 'true' || steps.refresh.outputs.refresh == 'true'
+        run: npm run build
+
+      - name: Deploy to sikenali.github.io
+        if: steps.due.outputs.due == 'true' || steps.refresh.outputs.refresh == 'true'
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          set -euo pipefail
+          REPO="https://x-access-token:${DEPLOY_TOKEN}@github.com/sikenali/sikenali.github.io.git"
+          rm -rf /tmp/pages
+          git clone --depth 1 "$REPO" /tmp/pages
+          cd /tmp/pages
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$GITHUB_WORKSPACE/out/." .
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "${{ steps.refresh.outputs.msg }}"
+            git push
+          fi

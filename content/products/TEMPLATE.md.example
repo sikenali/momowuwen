@@ -1,0 +1,65 @@
+---
+# ========== 产品 frontmatter 字段说明 ==========
+# title      产品名称（必填）
+# date       日期（必填，ISO 格式 YYYY-MM-DD）
+# slug       URL 标识（必填，全局唯一，不能与已有产品/项目/文章冲突，建议用 app- 前缀）
+# tagline    产品标语/副标题（可选）
+# version    产品版本号（可选，如 v2.1.4）
+# description 产品简介（必填）
+# cover      封面图路径（可选，/images/ 开头）
+# draft      草稿：true 则不显示（默认 false）
+# downloads  各平台下载列表（可选，数组）
+# body       产品功能介绍（markdown，在下方 --- 之后）
+# ========== 示例：懒猫微服 ==========
+title: 你的产品名称
+date: 2026-12-22
+slug: app-your-product
+tagline: 一句话卖点/标语
+version: v1.0.0
+description: 一句话产品简介，用于列表与 SEO 描述。
+cover: /images/project-default.svg
+draft: false
+downloads:
+  - platform: Android            # 平台名称
+    icon: android                # 图标：android=安卓机器人 / linux=Tux 企鹅 / 其余为 RemixIcon 类名（如 ri-apple-fill）
+    version: v1.0.0              # 该平台版本徽章
+    requirement: Android 8.0+    # 系统要求
+    buttonText: 下载 APK         # 主按钮文字
+    buttonIcon: ri-download-2-line
+    url: https://example.com/app.apk   # 真实下载链接
+    comingSoon: false            # true 显示“即将推出”并禁用按钮
+    secondaryLabel: 备用入口      # 卡片底部次要链接文字
+    secondaryUrl: https://example.com/
+  - platform: Windows
+    icon: ri-windows-fill
+    version: v1.0.0
+    requirement: Windows 10/11
+    buttonText: 下载 EXE
+    buttonIcon: ri-download-2-line
+    url: https://example.com/app.exe
+    comingSoon: false
+    secondaryLabel: 便携版
+    secondaryUrl: https://example.com/
+  # 可继续加 macOS / Linux / iOS 等卡片：
+  # - platform: macOS
+  #   icon: ri-apple-fill
+  #   ...
+  # - platform: Linux
+  #   icon: linux
+  #   ...
+---
+
+这里是**产品功能介绍**正文（markdown）。
+
+> 正文支持图片：`![描述](/images/xxx.png)`，图片放在 `public/images/` 下即可。
+> 也支持 `![描述](相对路径)` 与带 `title` 的引用式图片；自动居中、圆角、自适应宽度。
+
+## 功能特性
+
+- 特性一：支持 XXX
+- 特性二：支持 YYY
+- 特性三：支持 ZZZ
+
+## 适用场景
+
+描述适用人群或场景。

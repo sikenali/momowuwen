@@ -1,0 +1,50 @@
+[class^="ri-"], [class*=" ri-"] {
+  font-family: remixicon !important;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@font-face {
+  font-family: "remixicon";
+  src: url("remixicon.woff2") format("woff2");
+  font-display: swap;
+  font-weight: normal;
+  font-style: normal;
+}
+
+.ri-android-fill:before { content: "\EA35"; }
+.ri-apple-fill:before { content: "\EA3F"; }
+.ri-apps-2-line:before { content: "\EA42"; }
+.ri-arrow-down-line:before { content: "\EA4C"; }
+.ri-arrow-left-s-line:before { content: "\EA64"; }
+.ri-arrow-right-line:before { content: "\EA6C"; }
+.ri-arrow-right-s-line:before { content: "\EA6E"; }
+.ri-book-open-line:before { content: "\EADB"; }
+.ri-book-read-line:before { content: "\EADD"; }
+.ri-box-3-line:before { content: "\F2F5"; }
+.ri-briefcase-line:before { content: "\EAF5"; }
+.ri-calendar-line:before { content: "\EB27"; }
+.ri-download-2-line:before { content: "\EC54"; }
+.ri-external-link-line:before { content: "\ECAF"; }
+.ri-eye-line:before { content: "\ECB5"; }
+.ri-fire-line:before { content: "\ED33"; }
+.ri-github-fill:before { content: "\EDCA"; }
+.ri-github-line:before { content: "\EDCB"; }
+.ri-global-line:before { content: "\EDCF"; }
+.ri-graduation-cap-line:before { content: "\F333"; }
+.ri-heart-line:before { content: "\EE0F"; }
+.ri-home-5-line:before { content: "\EE1F"; }
+.ri-mail-fill:before { content: "\EEF3"; }
+.ri-map-pin-line:before { content: "\EF14"; }
+.ri-menu-line:before { content: "\EF3E"; }
+.ri-quill-pen-line:before { content: "\F04A"; }
+.ri-rss-fill:before { content: "\F09E"; }
+.ri-server-line:before { content: "\F0E0"; }
+.ri-store-2-line:before { content: "\F1A5"; }
+.ri-target-line:before { content: "\F63A"; }
+.ri-twitter-x-fill:before { content: "\F3E5"; }
+.ri-ubuntu-fill:before { content: "\F240"; }
+.ri-user-heart-line:before { content: "\F263"; }
+.ri-user-line:before { content: "\F264"; }
+.ri-windows-fill:before { content: "\F2C7"; }
