@@ -2064,7 +2064,7 @@ main::-webkit-scrollbar {
 .about-signature::before {
   content: '墨';
   position: absolute;
-  right: 10px;
+  right: 40px;
   bottom: -30px;
   font-size: 80px;
   color: rgba(194, 58, 43, 0.07);

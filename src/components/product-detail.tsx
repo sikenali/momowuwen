@@ -7,12 +7,12 @@ import { getRelease } from '@/lib/releases-data';
 
 type DownloadItem = Product['downloads'][number];
 
-/** 平台品牌图标：Android/Linux 用 thesvg.org 的 mono SVG（next/image），其余沿用 RemixIcon 字体图标。 */
+/** 平台品牌图标：Android/Linux 用本地自托管 mono SVG（next/image），其余沿用 RemixIcon 字体图标。 */
 function PlatformIcon({ icon }: { icon: string }) {
   if (icon === 'ri-android-fill' || icon === 'android') {
     return (
       <Image
-        src="https://thesvg.org/icons/android/mono.svg"
+        src="/images/platform-icons/android.svg"
         alt="Android"
         width={30}
         height={30}
@@ -22,7 +22,7 @@ function PlatformIcon({ icon }: { icon: string }) {
   if (icon === 'ri-ubuntu-fill' || icon === 'linux') {
     return (
       <Image
-        src="https://thesvg.org/icons/linux/mono.svg"
+        src="/images/platform-icons/linux.svg"
         alt="Linux"
         width={30}
         height={30}
