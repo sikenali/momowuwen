@@ -5,7 +5,7 @@ slug: lzeditor
 draft: false
 tags: [懒猫微服, Markdown]
 category: 非官方客户端
-series: 生态系列
+series: 社区生态
 cover: /images/project-default.svg
 description: 非官方MD客户端
 link: https://github.com/sikenali/lzeditor

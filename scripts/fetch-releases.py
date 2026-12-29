@@ -25,16 +25,20 @@ SLOT_META = {
     "macos-x64": {"order": 3, "title": "macOS", "icon": "ri-apple-fill", "requirement": "macOS 11+ · AMD64", "buttonText": "下载 DMG"},
     "linux-appimage": {"order": 4, "title": "Linux", "icon": "ri-ubuntu-fill", "requirement": "Linux x64 · AppImage", "buttonText": "下载 AppImage"},
     "linux-deb": {"order": 5, "title": "Linux", "icon": "ri-ubuntu-fill", "requirement": "Linux x64 · deb", "buttonText": "下载 deb"},
+    "ipa": {"order": 5.5, "title": "iOS", "icon": "ri-apple-fill", "requirement": "iOS 12+ · IPA", "buttonText": "下载 IPA"},
     "android": {"order": 6, "title": "Android", "icon": "ri-android-fill", "requirement": "APK", "buttonText": "下载 APK"},
-    "lpk": {"order": 7, "title": "LPK", "icon": "ri-box-3-line", "requirement": "懒猫微服", "buttonText": "安装 LPK"},
+    "android-arm64": {"order": 6.1, "title": "Android", "icon": "ri-android-fill", "requirement": "Android 8.0+ · ARM64", "buttonText": "下载 APK"},
+    "android-armeabi": {"order": 6.2, "title": "Android", "icon": "ri-android-fill", "requirement": "Android 8.0+ · ARMv7", "buttonText": "下载 APK"},
+    "lpk": {"order": 7, "title": "LCMD", "icon": "ri-box-3-line", "requirement": "LPK", "buttonText": "安装 LPK"},
 }
 
 # repo 配置：win_single_variant 决定单 Windows exe（无 setup/portable 标记）归为安装版还是便携版。
 REPO_CONFIG = {
-    "lzmail": {"win_single_variant": "install"},
+    "lzmail": {"win_single_variant": "portable"},
     "lzc2vsdx": {"win_single_variant": "portable"},
     "lptv": {},
     "lzeditor": {},
+    "msst": {},
 }
 
 VARIANT_LABEL = {"install": "安装版", "portable": "便携版"}
@@ -54,7 +58,13 @@ def classify_asset(filename):
     f = filename.lower()
     if f.endswith(".lpk"):
         return "lpk"
+    if f.endswith(".ipa"):
+        return "ipa"
     if f.endswith(".apk"):
+        if "arm64" in f or "aarch64" in f:
+            return "android-arm64"
+        if "armeabi" in f or "armv7" in f:
+            return "android-armeabi"
         return "android"
     if f.endswith(".exe"):
         if "setup" in f:

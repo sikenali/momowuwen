@@ -9,7 +9,7 @@ export function ProductsShell({ children }: { children: ReactNode }) {
           <div className="cloud"></div>
         </div>
 
-        <PageHero seal="品" title="样 样 珍 品 藏 藏 究 究" hoverTitle="品藏阁" />
+        <PageHero seal="墨" title="样 样 珍 品 藏 藏 究 究" hoverTitle="品 藏 阁" />
 
         <div className="cloud-decoration-2">
           <div className="cloud-2"></div>

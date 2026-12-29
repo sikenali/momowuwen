@@ -5,7 +5,7 @@ slug: momowuwen
 draft: false
 tags: [Next.js, TypeScript]
 category: 个人项目
-series: 个人系列
+series: 生活娱乐
 cover: /images/project-default.svg
 description: 个人博客项目平台
 link: https://github.com/sikenali/momowuwen

@@ -14,7 +14,7 @@ export default function ProjectsPage() {
           <div className="cloud"></div>
         </div>
 
-        <PageHero seal="焰" title="部 部 经 典 项 项 长 卷" hoverTitle="炼 丹 炉" />
+        <PageHero seal="墨" title="部 部 经 典 项 项 长 卷" hoverTitle="炼 丹 炉" />
 
         <div className="cloud-decoration-2">
           <div className="cloud-2"></div>

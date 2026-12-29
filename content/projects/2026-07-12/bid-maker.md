@@ -5,7 +5,7 @@ slug: bid-maker
 draft: false
 tags: [Vue, TypeScript, Go, AI]
 category: 招投标工具
-series: 回旋标系列
+series: 回旋标
 cover: /images/project-default.svg
 description: 智能文档制作工具
 link: https://github.com/sikenali/bid-maker

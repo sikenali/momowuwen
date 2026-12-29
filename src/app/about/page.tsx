@@ -8,7 +8,7 @@ export default function About() {
           <div className="cloud"></div>
         </div>
 
-        <PageHero seal="我" title="默 默 无 闻 惊 言 惊 语" hoverTitle="关 于 我" />
+        <PageHero seal="墨" title="默 默 无 闻 惊 言 惊 语" hoverTitle="关 于 我" />
 
         <div className="cloud-decoration-2">
           <div className="cloud-2"></div>

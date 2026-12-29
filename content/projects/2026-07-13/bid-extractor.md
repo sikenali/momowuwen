@@ -5,7 +5,7 @@ slug: bid-extractor
 draft: false
 tags: [Vue, TypeScript, SQLite]
 category: 招投标工具
-series: 回旋标系列
+series: 回旋标
 cover: /images/project-default.svg
 description: 智能文档提取工具
 link: https://github.com/sikenali/bid-extractor

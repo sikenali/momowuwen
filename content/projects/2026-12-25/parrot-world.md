@@ -5,7 +5,7 @@ slug: parrot-world
 draft: false
 tags: [个人, 宠物]
 category: 个人项目
-series: 个人系列
+series: 生活娱乐
 cover: /images/project-default.svg
 description: 女儿宠物记录平台
 link: https://github.com/sikenali/parrot-world

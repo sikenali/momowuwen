@@ -5,7 +5,7 @@ slug: lzc2vsdx
 draft: false
 tags: [懒猫微服, 绘图]
 category: 非官方客户端
-series: 生态系列
+series: 社区生态
 cover: /images/project-default.svg
 description: 非官方绘图客户端
 link: https://github.com/sikenali/lzc2vsdx

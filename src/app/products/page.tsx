@@ -12,10 +12,11 @@ export default function ProductsPage() {
       (a.order ?? Infinity) - (b.order ?? Infinity) ||
       new Date(b.date).getTime() - new Date(a.date).getTime()
   );
+  const initialSlug = products[0]?.slug;
 
   return (
     <ProductsShell>
-      <ProductsExplorer products={products} initialSlug={products[0]?.slug} />
+      <ProductsExplorer products={products} initialSlug={initialSlug} />
     </ProductsShell>
   );
 }

@@ -5,7 +5,7 @@ slug: bid-quotation
 draft: false
 tags: [AI, 招投标]
 category: 招投标工具
-series: 回旋标系列
+series: 回旋标
 cover: /images/project-default.svg
 description: 智能文档估价工具
 link: https://github.com/sikenali/bid-quotation

@@ -33,7 +33,7 @@ function BlogList({ allPosts }: { allPosts: ReturnType<typeof getPosts> }) {
           <div className="cloud"></div>
         </div>
 
-        <PageHero seal="卷" title="慢 慢 翻 阅 细 细 品 味" hoverTitle="文 卷 轴" />
+        <PageHero seal="墨" title="慢 慢 翻 阅 细 细 品 味" hoverTitle="文 卷 轴" />
 
         <div className="cloud-decoration-2">
           <div className="cloud-2"></div>

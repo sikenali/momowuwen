@@ -1,9 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useLayoutEffect, useEffect } from 'react';
 import type { Project } from '@/lib/content';
 
-const SERIES = ['个人系列', '回旋标系列', '生态系列'];
+// 系列定义：label 为展示名（匹配项目数据 series 字段），key 为 URL 参数（英文，避免浏览器中文字符）
+const SERIES = [
+  { key: 'life', label: '生活娱乐' },
+  { key: 'boomerang', label: '回旋标' },
+  { key: 'community', label: '社区生态' },
+];
 
 const PAGE_SIZE = 5;
 
@@ -16,17 +21,72 @@ const cardColors = [
   { accent: 'rgba(160,139,106,1)', bg: 'rgba(245,240,230,1)' },
 ];
 
-export function ProjectsExplorer({ projects }: { projects: Project[] }) {
-  const groups = SERIES.map((series) => ({
-    series,
+export function ProjectsExplorer({
+  projects,
+  initialSeries,
+}: {
+  projects: Project[];
+  initialSeries?: string;
+}) {
+  const groups = SERIES.map(({ key, label }) => ({
+    key,
+    series: label,
     items: projects
-      .filter((p) => p.series === series)
+      .filter((p) => p.series === label)
       .sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER)),
   })).filter((group) => group.items.length > 0);
 
-  const [activeSeries, setActiveSeries] = useState(groups[0]?.series ?? '');
+  const [activeSeries, setActiveSeries] = useState(
+    initialSeries && groups.some((g) => g.series === initialSeries)
+      ? initialSeries
+      : groups[0]?.series ?? ''
+  );
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const activeGroup = groups.find((g) => g.series === activeSeries) || groups[0];
+  const selectorRef = useRef<HTMLDivElement>(null);
+  const indicatorRef = useRef<HTMLDivElement>(null);
+  // 首次挂载标记：初始定位禁用过渡，避免页面加载/导航切换时滑块从 (0,0) 滑入
+  const isFirstPosition = useRef(true);
+
+  // 挂载后从 URL ?series=key 恢复选中系列（客户端读，避免 SSR hydration 不一致）
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get('series');
+    const match = SERIES.find((s) => s.key === key);
+    if (match && groups.some((g) => g.series === match.label)) {
+      setActiveSeries(match.label);
+    }
+  }, []);
+
+  // 点击系列标签：就地切换内容 + 更新 URL（?series=英文key，每个标签有独立地址）
+  const handleSelect = (series: string, key: string) => {
+    setActiveSeries(series);
+    window.history.replaceState(null, '', `/projects?series=${key}`);
+  };
+
+  // 滑块定位到当前 active 系列标签（useLayoutEffect 同步，首帧即定位；与导航 nav-indicator 一致）
+  useLayoutEffect(() => {
+    if (!selectorRef.current || !indicatorRef.current) return;
+    const el = selectorRef.current.querySelector(`[data-tab="${activeGroup.series}"]`);
+    if (!el) return;
+    const er = el.getBoundingClientRect();
+    const sr = selectorRef.current.getBoundingClientRect();
+    const indicator = indicatorRef.current;
+    if (isFirstPosition.current) {
+      // 首次挂载：先禁用过渡再定位，滑块直接出现在目标位置（不滑入）；
+      // 强制回流后恢复过渡，此后仅点击标签切换才平滑滑动。
+      indicator.style.transition = 'none';
+      indicator.style.transform = `translate(${er.left - sr.left}px, ${er.top - sr.top}px)`;
+      indicator.style.width = `${er.width}px`;
+      indicator.style.height = `${er.height}px`;
+      void indicator.offsetWidth; // 触发回流，使「禁用过渡 + 定位」同帧生效
+      indicator.style.transition = '';
+      isFirstPosition.current = false;
+    } else {
+      indicator.style.transform = `translate(${er.left - sr.left}px, ${er.top - sr.top}px)`;
+      indicator.style.width = `${er.width}px`;
+      indicator.style.height = `${er.height}px`;
+    }
+  }, [activeGroup.series]);
 
   const isExpanded = !!expanded[activeGroup.series];
   const visibleItems = isExpanded ? activeGroup.items : activeGroup.items.slice(0, PAGE_SIZE);
@@ -38,22 +98,25 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
 
   return (
     <div className="projects-explorer">
-      <div className="hero-tag-selector" role="tablist" aria-label="项目系列">
+      <div className="hero-tag-selector" ref={selectorRef} role="tablist" aria-label="项目系列">
+        <div ref={indicatorRef} className="hero-tag-indicator active"></div>
         {groups.map((group) => (
           <button
             key={group.series}
             type="button"
             role="tab"
+            data-tab={group.series}
             aria-selected={group.series === activeGroup.series}
             className={`latest-card-tag hero-tag ${group.series === activeGroup.series ? 'active' : ''}`}
-            onClick={() => setActiveSeries(group.series)}
+            onClick={() => handleSelect(group.series, group.key)}
           >
             {group.series}
           </button>
         ))}
       </div>
 
-      <section className="projects-section">
+      {/* 系列标签切换时内容淡入，与导航切换（page-transition）一致 */}
+      <section key={activeGroup.series} className="page-transition projects-section">
         <div className="cards-shelf cards-shelf-expanded">
           {visibleItems.map((project, i) => {
             const colors = cardColors[i % cardColors.length];

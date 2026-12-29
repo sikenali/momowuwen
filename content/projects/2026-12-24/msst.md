@@ -5,7 +5,7 @@ slug: msst
 draft: false
 tags: [个人, 平台]
 category: 个人项目
-series: 个人系列
+series: 生活娱乐
 cover: /images/project-default.svg
 description: 个人梦想实现平台
 link: https://github.com/sikenali/msst

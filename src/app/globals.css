@@ -2064,8 +2064,8 @@ main::-webkit-scrollbar {
 .about-signature::before {
   content: '墨';
   position: absolute;
-  right: 10px;
-  bottom: -30px;
+  right: 40px;
+  bottom: 28px;
   font-size: 80px;
   color: rgba(194, 58, 43, 0.07);
   font-weight: 900;
@@ -3278,7 +3278,6 @@ main::-webkit-scrollbar {
 
 .latest-card-body {
   width: 100%;
-  max-width: 414px;
   height: 215px;
   padding: 24px;
   display: flex;
@@ -3516,6 +3515,26 @@ main::-webkit-scrollbar {
   max-width: 900px;
   margin: 0 auto;
   padding: 0 64px 36px;
+  position: relative;
+}
+
+/* 标签间滑块（与导航 nav-indicator 一致）：红色胶囊平滑滑动到 active 标签 */
+.hero-tag-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: linear-gradient(135deg, var(--accent-red), #d4624a);
+  border-radius: 999px;
+  box-shadow: 0 2px 12px rgba(194, 58, 43, 0.3);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+.hero-tag-indicator.active {
+  opacity: 1;
 }
 
 .hero-tag {
@@ -3526,10 +3545,12 @@ main::-webkit-scrollbar {
   padding: 7px 18px;
   border-radius: 999px;
   color: var(--text-light);
-  background: rgba(255, 255, 255, 0.75);
+  background: transparent;
   border: 1px solid rgba(232, 223, 200, 1);
   cursor: pointer;
   text-decoration: none;
+  position: relative;
+  z-index: 1;
   transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -3540,10 +3561,12 @@ main::-webkit-scrollbar {
   transform: translateY(-1px);
 }
 
+/* active 标签自身红色背景（同导航 nav-item.active），滑块在切换时滑动 */
 .hero-tag.active {
   color: #fff;
-  background: var(--accent-red);
-  border-color: var(--accent-red);
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--accent-red), #d4624a);
+  border-color: transparent;
 }
 
 /* 产品详情 */
@@ -3603,7 +3626,7 @@ main::-webkit-scrollbar {
   line-height: 1.7;
 }
 
-/* 下载卡片网格：flex 居中，卡片宽度按 5 列计算，少于 5 张时整体居中 */
+/* 下载卡片网格：≤5 张按 5 列基准宽度固定居中（不随个数拉宽）；>5 张（如懒猫微邮 6 卡）桌面一行等分；移动端换行 */
 .download-grid {
   display: flex;
   flex-wrap: wrap;
@@ -3616,15 +3639,30 @@ main::-webkit-scrollbar {
   min-width: 0;
 }
 
+/* 超过 5 张（懒猫微邮 6 卡）：桌面始终一行，卡片等分变窄 */
+.download-grid--many {
+  flex-wrap: nowrap;
+}
+
+.download-grid--many .download-card {
+  flex: 1 1 0;
+}
+
 @media (max-width: 1024px) {
-  .download-grid .download-card {
-    flex-basis: calc((100% - 2 * 14px) / 3);
+  .download-grid,
+  .download-grid--many {
+    flex-wrap: wrap;
+  }
+  .download-grid .download-card,
+  .download-grid--many .download-card {
+    flex: 0 1 calc((100% - 2 * 14px) / 3);
   }
 }
 
 @media (max-width: 768px) {
-  .download-grid .download-card {
-    flex-basis: calc((100% - 1 * 14px) / 2);
+  .download-grid .download-card,
+  .download-grid--many .download-card {
+    flex: 0 1 calc((100% - 1 * 14px) / 2);
   }
 }
 
@@ -3708,6 +3746,19 @@ main::-webkit-scrollbar {
   color: rgba(44, 36, 22, 1);
 }
 
+/* LCMD 平台标题：作为官网链接可点击跳转 lazycat.cloud */
+.download-card-platform--link {
+  color: var(--accent-red);
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.download-card-platform--link:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
 .download-card-version {
   font-size: 10px;
   padding: 2px 6px;
@@ -3717,23 +3768,53 @@ main::-webkit-scrollbar {
   font-weight: 600;
 }
 
-.download-card-req {
-  font-size: 10px;
-  padding: 2px 6px;
+/* 下载胶囊：浅红底胶囊，内部 图标 + 变体文字；hover 具体胶囊时文字直接替换为下载图标（同位置淡入淡出） */
+.download-card-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 999px;
   background: rgba(253, 232, 228, 1);
   color: var(--accent-red);
-  font-weight: 600;
-  line-height: 1.4;
-  margin: 0;
-  display: inline-block;
+  padding: 3px 10px;
+  min-width: 44px;
+  transition: background 0.2s ease;
 }
 
-/* 胶囊移进红色按钮内部后，用半透明白底白字保持可读 */
-.download-card-btn .download-card-req {
-  background: rgba(255, 255, 255, 0.22);
-  color: #fff;
-  padding: 3px 8px;
+.download-card-pill i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.download-card-pill .download-card-req {
+  color: var(--accent-red);
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+/* hover 具体胶囊：背景淡出、文字直接替换为下载图标（点击即下载） */
+.download-card-btn:not(.download-card-btn--group):hover .download-card-pill,
+.download-card-btn--group .download-card-btn:hover .download-card-pill {
+  background: transparent;
+}
+
+.download-card-btn:not(.download-card-btn--group):hover .download-card-pill i,
+.download-card-btn--group .download-card-btn:hover .download-card-pill i {
+  opacity: 1;
+}
+
+.download-card-btn:not(.download-card-btn--group):hover .download-card-pill .download-card-req,
+.download-card-btn--group .download-card-btn:hover .download-card-pill .download-card-req {
+  opacity: 0;
 }
 
 /* 同平台多个下载按钮：hover 时在卡片底部显示（图标+名称），卡片内容同时上移腾出空间。
@@ -3775,9 +3856,23 @@ main::-webkit-scrollbar {
   display: flex;
 }
 
+/* 单个变体：胶囊居中显示、稍长（内边距加大、自动宽度，不撑满整卡） */
+.download-card-actions--single .download-card-action {
+  flex: 0 0 auto;
+}
+
+.download-card-actions--single .download-card-btn {
+  width: auto;
+  padding: 0 16px;
+}
+
+.download-card-actions--single .download-card-pill {
+  padding: 4px 14px;
+}
+
 .download-card-btn {
-  background: linear-gradient(135deg, var(--accent-red), #d4624a);
-  color: #fff;
+  background: transparent;
+  color: var(--accent-red);
   cursor: pointer;
   border-radius: 9px;
   justify-content: center;
@@ -3790,25 +3885,63 @@ main::-webkit-scrollbar {
   font-size: 13px;
   font-weight: 500;
   text-decoration: none;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-  transition: opacity 0.25s ease, transform 0.2s ease;
+  box-shadow: none;
+  transition: opacity 0.25s ease, transform 0.2s ease, background 0.2s ease;
   display: flex;
 }
 
-.download-card-btn:hover {
-  opacity: 0.88;
-}
-
-.download-card-btn i {
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
 .download-card-btn--disabled {
-  background: rgba(224, 216, 202, 1);
-  color: rgba(139, 115, 85, 0.8);
+  background: transparent;
+  color: rgba(139, 115, 85, 0.6);
   cursor: not-allowed;
   pointer-events: none;
+}
+
+/* 2 个及以上变体：合并为一个整体胶囊按钮，变体之间用 | 分隔。
+   flex 让两胶囊尽量对称、| 接近组中心（无论胶囊文字长短）。 */
+.download-card-btn--group {
+  width: auto;
+  min-width: 0;
+  padding: 0 4px;
+  gap: 2px;
+  height: 38px;
+  box-shadow: none;
+}
+
+.download-card-btn--group .download-card-btn {
+  width: auto;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  margin-top: 0;
+  padding: 0 10px;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 9px;
+}
+
+.download-card-btn--group .download-card-btn:hover {
+  opacity: 1;
+  background: transparent;
+}
+
+.download-card-btn--group .download-card-btn--disabled {
+  background: transparent;
+  color: rgba(139, 115, 85, 0.6);
+}
+
+/* 变体之间的 | 分隔符 */
+.download-card-sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  line-height: 1;
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(194, 58, 43, 0.45);
+  user-select: none;
+  padding: 0 2px;
 }
 
 .download-card-secondary {
@@ -3993,6 +4126,71 @@ main::-webkit-scrollbar {
   .download-card-btn {
     width: 100%;
     justify-content: center;
+  }
+
+  /* 移动端单变体：还原为撑满整卡（触屏目标），去掉桌面居中的 auto 宽度 */
+  .download-card-actions--single .download-card-btn {
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .download-card-actions--single .download-card-pill {
+    padding: 3px 8px;
+  }
+
+  /* 移动端卡片窄（2 列网格）：合并组还原为上下堆叠的独立按钮（拆分显示），
+     组容器去掉红底，组内每个变体恢复独立红色按钮撑满，隐藏 | 分隔符 */
+  .download-card-btn--group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+    gap: 8px;
+    padding: 0;
+    height: auto;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .download-card-btn--group .download-card-btn {
+    width: 100%;
+    flex: 1 1 auto;
+    height: 38px;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 9px;
+  }
+
+  .download-card-btn--group .download-card-btn:hover {
+    background: transparent;
+  }
+
+  .download-card-btn--group .download-card-btn--disabled {
+    background: transparent;
+    color: rgba(139, 115, 85, 0.6);
+  }
+
+  /* 移动端无 hover：图标与文字并排常显、胶囊背景保留（还原绝对定位居中为正常 flex） */
+  .download-card-pill {
+    position: static;
+    min-width: 0;
+  }
+
+  .download-card-pill i {
+    position: static;
+    transform: none;
+    width: 18px;
+    margin-right: 6px;
+    opacity: 1;
+  }
+
+  .download-card-pill .download-card-req {
+    opacity: 1;
+  }
+
+  .download-card-sep {
+    display: none;
   }
 
   .product-detail-header {
