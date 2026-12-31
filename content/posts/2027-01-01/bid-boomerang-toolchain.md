@@ -30,6 +30,8 @@ slug: bid-boomerang-toolchain
 
 一颗星，就这么落下来了。
 
+![文比星·文件对比](./bid-boomerang-toolchain/bixing.png)
+
 ◆ ◆ ◆
 
 ### 萌芽：招标文件太厚，人工通读太累
@@ -42,6 +44,8 @@ slug: bid-boomerang-toolchain
 
 「取」这一步打通之后，后面的事就顺理成章了。
 
+![文取星·提取结果](./bid-boomerang-toolchain/quxing.png)
+
 ◆ ◆ ◆
 
 ### 成型：从「提取」走向「生成」
@@ -53,6 +57,8 @@ slug: bid-boomerang-toolchain
 支持国内外大模型 + Skill，从提取出的技术指标、商务指标出发，直接做响应、出内容，输出投标文件。
 
 到这里，工具已经从「帮我看」进化成「帮我写」。
+
+![文制星·编辑标书](./bid-boomerang-toolchain/zhixing.png)
 
 #### 插曲：工具还没造完，就开始 rebuild 轮子
 
@@ -74,11 +80,15 @@ slug: bid-boomerang-toolchain
 
 所以做「文版星」，方向很明确：**配合公文等模板来编排**，按不同排版类型设置，一键成版。改一次，稳一次。
 
+![文版星·页面设置](./bid-boomerang-toolchain/banxing.png)
+
 #### 文检星 · `bid-checker` ｜ 检查
 
 检验检查，直接决定投标成败，这一环不能缺。
 
 「文检星」重点做**招标文件与投标文件的条款对比**：技术、商务有没有未响应，带 ★ 的废标项有没有逐条响应——把「漏答」这种最致命的失误，挡在提交之前。
+
+![文检星·废标项检查](./bid-boomerang-toolchain/jianxing.png)
 
 #### 文编星 · `bid-editor` ｜ 规划转向
 
@@ -91,6 +101,14 @@ slug: bid-boomerang-toolchain
 最后一款纯属偶然：无意看到一篇讲投标模拟报价得分的文章，顺手就做了「文价星」。
 
 原理不复杂，但很实用：把市面上主流的技术、商务、价格评分公式录入，按**基准值**与各种报价方法程序化计算，再结合报价供应商数量，直接生成模拟报价单。
+
+![文价星·报价方法](./bid-boomerang-toolchain/jiaxing-1.png)
+
+![文价星·判定规则](./bid-boomerang-toolchain/jiaxing-2.png)
+
+![文价星·扣分规则](./bid-boomerang-toolchain/jiaxing-3.png)
+
+![文价星·投标报价](./bid-boomerang-toolchain/jiaxing-4.png)
 
 ◆ ◆ ◆
 
@@ -115,6 +133,8 @@ slug: bid-boomerang-toolchain
 | 编 | 文编星 | bid-editor | 原规划编辑器，后转向 `LZeditor` |
 
 七款工具通过项目 `bid-boomerang` 集成在一个入口里协同使用，也可以按需要单独拆出来跑。
+
+![回旋标·六星连遂](./bid-boomerang-toolchain/huixuanbiao.png)
 
 从「文件对对碰」那一个简单的对比需求，到七步成章的完整工具链，回旋标系列走的其实还是最初那三句话：
 

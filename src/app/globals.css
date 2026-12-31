@@ -2816,6 +2816,9 @@ main::-webkit-scrollbar {
 .detail-body .post-image-grid[data-count='2'] {
   grid-template-columns: repeat(2, 1fr);
 }
+.detail-body .post-image-grid[data-count='4'] {
+  grid-template-columns: repeat(4, 1fr);
+}
 .detail-body .post-image-grid img {
   width: 100%;
   height: auto;
