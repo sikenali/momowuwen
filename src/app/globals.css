@@ -3356,7 +3356,8 @@ main::-webkit-scrollbar {
   background: rgba(255,255,255,0.8);
   box-shadow: 0 4px 20px rgba(139,115,85,0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  height: 345px;
+  height: auto;
+  min-height: 345px;
 }
 
 .latest-article-card:hover {
@@ -3378,7 +3379,8 @@ main::-webkit-scrollbar {
 
 .latest-card-body {
   width: 100%;
-  height: 215px;
+  flex: 1;
+  min-height: 0;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -3387,13 +3389,19 @@ main::-webkit-scrollbar {
 
 .latest-card-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
+  min-width: 0;
+}
+
+.latest-card-tags {
+  flex: 1;
+  min-width: 0;
 }
 
 .latest-card-tag {
   font-size: 12px;
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 999px;
   font-family: "SourceHanSans-Regular", sans-serif;
 }
@@ -3404,6 +3412,8 @@ main::-webkit-scrollbar {
   display: flex;
   align-items: center;
   gap: 4px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .latest-card-date i {
@@ -3416,7 +3426,7 @@ main::-webkit-scrollbar {
   color: rgba(44,36,22,1);
   line-height: 1.2;
   display: -webkit-box;
-  -webkit-line-clamp: 1;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   margin: 0;
@@ -3427,7 +3437,7 @@ main::-webkit-scrollbar {
   color: rgba(107,90,62,1);
   line-height: 1.5;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   margin: 0;
