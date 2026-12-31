@@ -37,6 +37,12 @@ slug: lazycat-micro-tools
 
 邮件这东西，放在别人手里总归不是自己的。能自己收拢、自己留存一份，心里踏实。
 
+![懒猫微邮·仪表盘](./lazycat-micro-tools/mail-2.png)
+
+![懒猫微邮·写邮件](./lazycat-micro-tools/mail-1.png)
+
+![懒猫微邮·收件箱](./lazycat-micro-tools/mail-3.png)
+
 ◆ ◆ ◆
 
 ### 第二款 · LZeditor：懒猫编辑器
@@ -53,6 +59,12 @@ slug: lazycat-micro-tools
 - **历史记录**：改错了随时能退回去
 
 说白了，这三款工具里，它是最贴着「内容生产」这个场景长出来的。
+
+![懒猫编辑器·欢迎页](./lazycat-micro-tools/md-1.png)
+
+![懒猫编辑器·实时预览](./lazycat-micro-tools/md-2.png)
+
+![懒猫编辑器·数学公式](./lazycat-micro-tools/md-3.png)
 
 ◆ ◆ ◆
 
@@ -109,6 +121,12 @@ lpk/ui 首页
 ```
 
 这一下两个问题同时解开了：流畅度和清晰度得到保证，智慧屏上也能正常播放。绕了一圈，答案不是把窗口「远程」出去，而是把窗口「装进」浏览器。
+
+![懒猫微视·频道列表](./lazycat-micro-tools/tvos-1.png)
+
+![懒猫微视·节目单](./lazycat-micro-tools/tvos-2.png)
+
+![懒猫微视·频道导航](./lazycat-micro-tools/tvos-3.png)
 
 ◆ ◆ ◆
 
