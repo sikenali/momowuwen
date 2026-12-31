@@ -4,9 +4,8 @@ date: 2026-12-31
 publishAt: "2026-12-31T00:00:00+08:00"
 description: 从「文件对比查重」这个小需求，到七「星」连珠的投标工具链：文比、文取、文制、文版、文检、文编、文价的诞生与迭代。
 tags:
-  - 回旋标系列
-  - 投标工具链
-  - Vibe Coding
+  - 回旋标
+  - LightOS
 category: 随笔
 cover: /images/cover-default.svg
 draft: false

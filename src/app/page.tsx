@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { getPosts, getProjects, getProducts } from '@/lib/content';
 
 export default function Home() {
-  const posts = getPosts().sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).slice(0, 3);
+  const posts = getPosts().sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   const projects = getProjects();
   const products = getProducts();
 

@@ -4,9 +4,8 @@ date: 2027-01-01
 publishAt: "2027-01-01T00:00:00+08:00"
 description: 懒猫生态的三款小工具——LZmail、LZeditor、LPTV 的诞生与迭代：从内部「造轮子清单」到真正跑起来的生态底座。
 tags:
-  - 懒猫生态
-  - Vibe Coding
-  - 工具
+  - 生态
+  - LightOS
 category: 随笔
 cover: /images/cover-default.svg
 draft: false
