@@ -9,7 +9,43 @@ cover: /images/project-default.svg
 draft: false
 order: 4
 repo: lzc2vsdx
-downloads: []
+downloads:
+  - platform: Windows
+    icon: ri-windows-fill
+    version: ''
+    requirement: Windows 10/11
+    buttonText: 敬请期待
+    buttonIcon: ri-download-2-line
+    comingSoon: true
+    secondaryLabel: 下载页面
+    secondaryUrl: https://lazycat.cloud/download
+  - platform: macOS
+    icon: ri-apple-fill
+    version: ''
+    requirement: macOS 11+
+    buttonText: 敬请期待
+    buttonIcon: ri-download-2-line
+    comingSoon: true
+    secondaryLabel: 下载页面
+    secondaryUrl: https://lazycat.cloud/download
+  - platform: Linux
+    icon: ri-ubuntu-fill
+    version: ''
+    requirement: 全版本
+    buttonText: 敬请期待
+    buttonIcon: ri-download-2-line
+    comingSoon: true
+    secondaryLabel: 下载页面
+    secondaryUrl: https://lazycat.cloud/download
+  - platform: LPK
+    icon: ri-box-3-line
+    version: ''
+    requirement: 懒猫微服应用安装包
+    buttonText: 敬请期待
+    buttonIcon: ri-download-2-line
+    comingSoon: true
+    secondaryLabel: LPK 安装
+    secondaryUrl: https://lazycat.cloud/lpk
 ---
 
 懒猫微锶是一款把自然语言或图片转成 Visio 图表的工具。文本侧用内置规则（或可选的 OpenAI 兼容 LLM）解析出 6 种图表结构；图片侧配置视觉模型后自动识别图形与连线；再由本地 Graphviz 布局、SVG 预览，在装有 Visio 的机器上导出可编辑 `.vsdx`。基于 Electron + Vue 3 + Flask 构建，覆盖 Windows 便携与 Linux AppImage 两条桌面交付路径。
