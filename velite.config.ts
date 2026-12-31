@@ -1,5 +1,6 @@
 import { defineCollection, defineConfig, s } from 'velite';
 import rehypeImageGrid from './src/lib/rehype-image-grid';
+import rehypeSectionDivider from './src/lib/rehype-section-divider';
 
 const posts = defineCollection({
   name: 'Post',
@@ -83,6 +84,6 @@ export default defineConfig({
   collections: { posts, projects, products },
   root: 'content',
   markdown: {
-    rehypePlugins: [rehypeImageGrid],
+    rehypePlugins: [rehypeImageGrid, rehypeSectionDivider],
   },
 });

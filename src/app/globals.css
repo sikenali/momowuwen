@@ -2685,6 +2685,16 @@ main::-webkit-scrollbar {
   text-align: justify;
 }
 
+/* ◆ ◆ ◆ 分隔符：居中显示（rehype-section-divider 插件打上 .section-divider） */
+.detail-body .section-divider {
+  text-align: center;
+  color: rgba(160, 139, 106, 0.75);
+  letter-spacing: 0.12em;
+  margin: 36px 0;
+  user-select: none;
+  font-size: 15px;
+}
+
 .detail-body blockquote {
   position: relative;
   border-left: none;
@@ -2793,6 +2803,7 @@ main::-webkit-scrollbar {
   border-radius: 12px;
   margin: 24px 0;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  cursor: zoom-in;
 }
 
 /* 正文图片网格：连续多张图自动并排（2 张→2 列、3 张→3 列、≥3 张按 3 列换行） */
@@ -2810,11 +2821,78 @@ main::-webkit-scrollbar {
   height: auto;
   margin: 0;
   object-fit: cover;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.detail-body .post-image-grid img:hover {
+  transform: scale(1.015);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
 }
 @media (max-width: 640px) {
   .detail-body .post-image-grid {
     gap: 8px;
   }
+}
+
+/* 图片点击放大（lightbox）：全屏遮罩 + 居中原图 */
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(20, 16, 10, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  cursor: zoom-out;
+  animation: lightbox-fade-in 0.2s ease-out;
+}
+@keyframes lightbox-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.image-lightbox-figure {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.image-lightbox-img {
+  max-width: 100%;
+  max-height: 88vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  object-fit: contain;
+  cursor: zoom-out;
+  animation: lightbox-zoom-in 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes lightbox-zoom-in {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.image-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.image-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: scale(1.08);
 }
 
 .detail-body hr {
