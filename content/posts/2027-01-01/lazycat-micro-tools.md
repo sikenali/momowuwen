@@ -9,7 +9,7 @@ tags:
   - 工具
 category: 随笔
 cover: /images/cover-default.svg
-draft: true
+draft: false
 slug: lazycat-micro-tools
 ---
 
