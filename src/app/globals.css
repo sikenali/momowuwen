@@ -1313,6 +1313,31 @@ main::-webkit-scrollbar {
   left: 100%;
 }
 
+/* Coming soon：类似下载卡片的「即将推出」徽章，卡片不可点击 */
+.shelf-item--soon {
+  cursor: default;
+}
+.shelf-item--soon:hover .card-body {
+  transform: none;
+  box-shadow: 0 4px 16px rgba(139,115,85,0.08);
+}
+.shelf-item--soon:hover .card-body::before {
+  left: -100%;
+}
+.card-soon {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(232, 240, 248, 1);
+  color: rgba(91, 127, 168, 1);
+  font-weight: 500;
+  z-index: 2;
+  white-space: nowrap;
+}
+
 .card-icon {
   width: 48px;
   height: 48px;

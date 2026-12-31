@@ -71,6 +71,7 @@ const projects = defineCollection({
     link: s.string().url().optional(),
     site: s.string().url().optional(),
     order: s.number().optional(),
+    comingSoon: s.boolean().default(false),
     draft: s.boolean().default(false),
     slug: s.slug(),
     content: s.markdown(),

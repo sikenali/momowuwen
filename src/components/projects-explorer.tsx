@@ -121,8 +121,9 @@ export function ProjectsExplorer({
           {visibleItems.map((project, i) => {
             const colors = cardColors[i % cardColors.length];
             return (
-              <div key={project.slug} className="shelf-item">
+              <div key={project.slug} className={`shelf-item ${project.comingSoon ? 'shelf-item--soon' : ''}`}>
                 <div className="card-body">
+                  {project.comingSoon && <span className="card-soon">Coming soon</span>}
                   <div className="card-icon" style={{ backgroundColor: colors.bg, color: colors.accent }}>
                     <i className="ri-github-line"></i>
                   </div>
@@ -143,13 +144,15 @@ export function ProjectsExplorer({
                     <div className="card-accent-bar" style={{ backgroundColor: colors.accent }}></div>
                   )}
                 </div>
-                <a
-                  href={project.link || `/projects/${project.slug}`}
-                  className="card-link-overlay"
-                  target={project.link ? '_blank' : undefined}
-                  rel={project.link ? 'noopener noreferrer' : undefined}
-                  aria-label={project.title}
-                ></a>
+                {!project.comingSoon && (
+                  <a
+                    href={project.link || `/projects/${project.slug}`}
+                    className="card-link-overlay"
+                    target={project.link ? '_blank' : undefined}
+                    rel={project.link ? 'noopener noreferrer' : undefined}
+                    aria-label={project.title}
+                  ></a>
+                )}
               </div>
             );
           })}
