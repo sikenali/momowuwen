@@ -9,6 +9,13 @@ const socialLinks = [
   { label: 'RSS', icon: 'ri-rss-fill', href: siteConfig.social.rss },
 ];
 
+// Footer navigation items - Product, Blog, About
+const footerNavItems = [
+  { label: 'Product', href: '/products', icon: 'ri-apps-2-line' },
+  { label: 'Blog', href: '/blog', icon: 'ri-book-open-line' },
+  { label: 'About', href: '/about', icon: 'ri-user-heart-line' },
+];
+
 export function Footer() {
   return (
     <footer className="footer-section">
@@ -34,6 +41,20 @@ export function Footer() {
               rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
             >
               <i className={link.icon}></i>
+            </a>
+          ))}
+        </div>
+
+        <div className="footer-nav-inner">
+          {footerNavItems.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className="footer-nav-link"
+              style={{ color: 'var(--primary-color)' }}
+            >
+              <i className={item.icon} />
+              <span className="footer-nav-label">{item.label}</span>
             </a>
           ))}
         </div>

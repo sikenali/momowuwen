@@ -22,6 +22,22 @@ function getActiveFromPath(p: string) {
   return 'home';
 }
 
+// Social links for mobile nav panel
+const socialLinks = [
+  { label: 'GitHub', icon: 'ri-github-fill', href: siteConfig.social.github },
+  { label: 'X', icon: 'ri-twitter-x-fill', href: siteConfig.social.twitter },
+  { label: 'Email', icon: 'ri-mail-fill', href: `mailto:${siteConfig.email}` },
+  { label: 'SSR', icon: 'ri-rss-fill', href: siteConfig.social.rss },
+];
+
+// Bottom tab bar icons for mobile - 4 icons + copyright
+const bottomNavItems = [
+  { id: 'products', label: 'Product', icon: 'ri-apps-2-line', href: '/products' },
+  { id: 'blog', label: 'Blog', icon: 'ri-book-open-line', href: '/blog' },
+  { id: 'about', label: 'About', icon: 'ri-user-heart-line', href: '/about' },
+  { id: 'home', label: 'Home', icon: 'ri-home-5-line', href: '/' }
+];
+
 export function Nav() {
   const pathname = usePathname();
   const activeNav = getActiveFromPath(pathname);
@@ -55,22 +71,23 @@ export function Nav() {
       <label htmlFor="nav-toggle" className="nav-overlay" aria-hidden="true"></label>
       <div className="nav-panel" aria-hidden="true">
         <div className="nav-panel-section nav-panel-nav">
-          {navItems.map((item) => {
-            const isActive = activeNav === item.id;
+          {socialLinks.map((link) => {
             return (
               <Link
-                key={item.id}
-                href={item.href}
+                key={link.label}
+                href={link.href}
                 prefetch={true}
-                data-nav={item.id}
-                className={`nav-panel-item ${isActive ? 'active' : ''}`}
+                className="nav-panel-item"
                 onClick={() => { document.getElementById('nav-toggle')?.click(); }}
               >
-                <i className={`${item.icon} nav-panel-icon`}></i>
-                <span className="nav-panel-label">{item.label}</span>
+                <i className={`${link.icon} nav-panel-icon`}></i>
               </Link>
             );
           })}
+          <div className="nav-panel-copyright">
+            <span>&copy; {new Date().getFullYear()} 墨墨梧文</span>
+            <a href="https://lazycat.cloud/" target="_blank" rel="noopener noreferrer">Powered by LightOS</a>
+          </div>
         </div>
         
         <div className="nav-panel-divider"></div>
@@ -131,13 +148,26 @@ export function Nav() {
         })}
       </div>
 
-      <label htmlFor="nav-toggle" className="nav-hamburger" aria-label="菜单">
-        <span className="hamburger-box" aria-hidden="true">
-          <span className="hamburger-line"></span>
-          <span className="hamburger-line"></span>
-          <span className="hamburger-line"></span>
-        </span>
-      </label>
+      {/* Bottom tab navigation for mobile - replaces hamburger menu */}
+      <div className="bottom-tab-bar">
+        {bottomNavItems.map((item) => {
+          const isActive = activeNav === item.id;
+          return (
+            <Link
+              key={item.id}
+              href={item.href}
+              className={`bottom-tab-item ${isActive ? 'active' : ''}`}
+              onClick={() => { document.getElementById('nav-toggle')?.click(); }}
+            >
+              <i className={`${item.icon} bottom-tab-icon`}></i>
+            </Link>
+          );
+        })}
+        <div className="bottom-tab-copyright">
+          <span>&copy; {new Date().getFullYear()} 墨墨梧文</span>
+          <a href="https://lazycat.cloud/" target="_blank" rel="noopener noreferrer">Powered by LightOS</a>
+        </div>
+      </div>
     </nav>
     </>
   );
